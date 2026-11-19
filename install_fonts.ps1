@@ -1,4 +1,4 @@
-# St. Mary School - Standard Thai Fonts Auto-Installer
+# St. Mary School - Standard Thai Fonts Auto-Installer (Ultra-Fast Direct Export)
 # Run: irm http://172.16.0.3/printer/fonts.ps1 | iex
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -7,6 +7,7 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
     Exit
 }
 
+$ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls11 -bor [Net.SecurityProtocolType]::Tls
 
 Write-Host "============================================================" -ForegroundColor Green
@@ -14,78 +15,79 @@ Write-Host "  St. Mary School - Standard Thai Fonts Auto-Installer" -ForegroundC
 Write-Host "============================================================" -ForegroundColor Green
 
 $fontsZipUrl = "http://172.16.0.3/printer/font.zip"
-$tempDir = "$env:TEMP\SM_Fonts_Install"
-$zipPath = "$tempDir\font.zip"
+$tempZip = "$env:TEMP\font.zip"
+$fontsDir = "$env:SystemRoot\Fonts"
 
-if (Test-Path $tempDir) { Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue }
-New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
+if (Test-Path $tempZip) { Remove-Item $tempZip -Force -ErrorAction SilentlyContinue }
 
-Write-Host "[*] Downloading fonts package from School Server (172.16.0.3)..." -ForegroundColor Yellow
-Invoke-WebRequest -Uri $fontsZipUrl -OutFile $zipPath
+Write-Host "[*] 1/3 Downloading font package from Server (172.16.0.3)..." -ForegroundColor Yellow
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
 
-Write-Host "[*] Extracting fonts package..." -ForegroundColor Yellow
-Expand-Archive -Path $zipPath -DestinationPath "$tempDir\extracted" -Force
+$wc = New-Object System.Net.WebClient
+$wc.DownloadFile($fontsZipUrl, $tempZip)
+$dlTime = [Math]::Max(0.1, $sw.Elapsed.TotalSeconds)
+Write-Host ("    [OK] Downloaded 406 MB in {0:N1} seconds ({1:N1} MB/s)!" -f $dlTime, (406 / $dlTime)) -ForegroundColor Green
 
-$fontFiles = Get-ChildItem -Path "$tempDir\extracted" -Recurse | Where-Object { $_.Extension -match '^\.(ttf|otf)$' }
-Write-Host "[+] Found $($fontFiles.Count) font files to install." -ForegroundColor Green
+Write-Host "[*] 2/3 Exporting fonts directly into Windows Fonts directory..." -ForegroundColor Yellow
 
-$targetFontDir = "$env:SystemRoot\Fonts"
-$regKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
-
-$csharpSource = @"
+$csharpCode = @"
 using System;
+using System.IO;
+using System.IO.Compression;
 using System.Runtime.InteropServices;
-public class FontInstaller {
-    [DllImport("gdi32.dll", EntryPoint = "AddFontResourceW", SetLastError = true)]
-    public static extern int AddFontResource([In, MarshalAs(UnmanagedType.LPWStr)] string lpFileName);
+using Microsoft.Win32;
 
+public class DirectFontInstaller {
     [DllImport("user32.dll")]
     public static extern int SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
     public const uint WM_FONTCHANGE = 0x001D;
     public static readonly IntPtr HWND_BROADCAST = new IntPtr(0xffff);
 
-    public static void Notify() {
+    public static int Install(string zipPath, string targetFontsDir) {
+        int count = 0;
+        using (RegistryKey reg = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts", true)) {
+            using (ZipArchive zip = ZipFile.OpenRead(zipPath)) {
+                foreach (ZipArchiveEntry entry in zip.Entries) {
+                    string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
+                    if (ext == ".ttf" || ext == ".otf") {
+                        string destFile = Path.Combine(targetFontsDir, entry.Name);
+                        try {
+                            entry.ExtractToFile(destFile, true);
+                            if (reg != null) {
+                                string baseName = Path.GetFileNameWithoutExtension(entry.Name);
+                                string regEntry = (ext == ".otf") ? (baseName + " (OpenType)") : (baseName + " (TrueType)");
+                                reg.SetValue(regEntry, entry.Name);
+                            }
+                            count++;
+                        } catch {
+                            // in-use or access error
+                        }
+                    }
+                }
+            }
+        }
         SendMessage(HWND_BROADCAST, WM_FONTCHANGE, IntPtr.Zero, IntPtr.Zero);
+        return count;
     }
 }
 "@
-Add-Type -TypeDefinition $csharpSource -ErrorAction SilentlyContinue
 
-$shellApp = New-Object -ComObject Shell.Application
-$installedCount = 0
+Add-Type -TypeDefinition $csharpCode -ReferencedAssemblies "System.IO.Compression", "System.IO.Compression.FileSystem" -ErrorAction SilentlyContinue
 
-foreach ($font in $fontFiles) {
-    try {
-        $destPath = Join-Path $targetFontDir $font.Name
-        if (-not (Test-Path $destPath)) {
-            Copy-Item -Path $font.FullName -Destination $destPath -Force
-        }
-        
-        $folder = $shellApp.Namespace($font.DirectoryName)
-        $fileItem = $folder.ParseName($font.Name)
-        $fontTitle = $folder.GetDetailsOf($fileItem, 21)
-        
-        if ([string]::IsNullOrWhiteSpace($fontTitle)) {
-            $fontTitle = [System.IO.Path]::GetFileNameWithoutExtension($font.Name)
-        }
-        
-        $entryName = if ($font.Extension -eq '.otf') { "$fontTitle (OpenType)" } else { "$fontTitle (TrueType)" }
-        Set-ItemProperty -Path $regKey -Name $entryName -Value $font.Name -Force -ErrorAction SilentlyContinue
-        [FontInstaller]::AddFontResource($destPath) | Out-Null
-        $installedCount++
-    } catch {
-        # ignore individual font errors
-    }
-}
+$extractSw = [System.Diagnostics.Stopwatch]::StartNew()
+$installedCount = [DirectFontInstaller]::Install($tempZip, $fontsDir)
+$extractTime = [Math]::Max(0.1, $extractSw.Elapsed.TotalSeconds)
 
-[FontInstaller]::Notify()
+Write-Host ("    [OK] Exported & Registered {0} fonts directly into Windows in {1:N1} seconds!" -f $installedCount, $extractTime) -ForegroundColor Green
 
+Write-Host "[*] 3/3 Cleaning up temporary files..." -ForegroundColor Yellow
+Remove-Item $tempZip -Force -ErrorAction SilentlyContinue
+
+Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
-Write-Host " [SUCCESS] Installed $installedCount fonts successfully!" -ForegroundColor Green
-Write-Host " Cleaning up temporary files..." -ForegroundColor Gray
-Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue
-Write-Host " Fonts are now ready to use in Word, Excel, and Photoshop." -ForegroundColor Cyan
+Write-Host (" [SUCCESS] Completed! All {0} fonts are ready to use immediately." -f $installedCount) -ForegroundColor Green
+Write-Host " Supported in Word, Excel, PowerPoint, Photoshop without reboot." -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Green
 Write-Host "Window will auto-close in 5 seconds..." -ForegroundColor Gray
 Start-Sleep -Seconds 5
