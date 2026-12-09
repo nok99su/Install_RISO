@@ -25,11 +25,11 @@ $apps = @{
         File = "ChromeSetup.exe"
         Args = "/silent /install"
     }
-    "anydesk" = @{
-        Name = "AnyDesk Remote Support (Official)"
-        Url  = "https://download.anydesk.com/AnyDesk.exe"
-        File = "AnyDesk.exe"
-        Args = '--install "C:\Program Files (x86)\AnyDesk" --start-with-win --create-desktop-icon --silent'
+    "vlc" = @{
+        Name = "VLC media player 64-bit (Official)"
+        Url  = "https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe"
+        File = "vlc-3.0.24-win64.exe"
+        Args = "/S"
     }
     "zoom" = @{
         Name = "Zoom Workplace (Official)"
@@ -52,7 +52,7 @@ $apps = @{
 }
 
 $targets = if ($appKey -eq "all" -or $appKey -eq "apps") {
-    @("chrome", "line", "7zip", "anydesk")
+    @("chrome", "line", "7zip", "vlc")
 } elseif ($apps.ContainsKey($appKey)) {
     @($appKey)
 } else {

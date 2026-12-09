@@ -1,2 +1,2 @@
-$env:SM_APP = 'anydesk'
+$env:SM_APP = 'vlc'
 irm http://172.16.0.3/printer/install_app.ps1 | iex
