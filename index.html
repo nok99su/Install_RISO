@@ -3,781 +3,1325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>St. Mary School — Setup Hub</title>
-    <script>
-        (function () {
-            try {
-                var d = document.documentElement, c = d.classList;
-                c.remove('light', 'dark');
-                var e = localStorage.getItem('theme');
-                if ('system' === e || !e) {
-                    var m = window.matchMedia('(prefers-color-scheme: dark)');
-                    if (m.matches) { d.style.colorScheme = 'dark'; c.add('dark'); }
-                    else { d.style.colorScheme = 'light'; c.add('light'); }
-                } else {
-                    c.add(e);
-                    d.style.colorScheme = e;
-                }
-            } catch (err) {}
-        })();
-    </script>
+    <title>ระบบติดตั้งเครื่องพิมพ์และโปรแกรมอัตโนมัติ - โรงเรียนเซนต์แมรี่ อุดรธานี</title>
     <style>
         :root {
-            --bg: #ffffff;
-            --bg-subtle: #f8fafc;
-            --bg-muted: #f1f5f9;
-            --text: #0f172a;
-            --text-prose: #334155;
+            --primary: #1e40af;
+            --primary-hover: #1d4ed8;
+            --secondary: #b91c1c;
+            --secondary-hover: #991b1b;
+            --allinone: #059669;
+            --allinone-hover: #047857;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
-            --border-strong: #cbd5e1;
-            --btn-bg: #0f172a;
-            --btn-text: #ffffff;
-            --btn-hover: #1e293b;
-            --green: #16a34a;
+            --success: #16a34a;
         }
 
-        html.dark {
-            --bg: #020617;
-            --bg-subtle: #0f172a;
-            --bg-muted: #1e293b;
-            --text: #f8fafc;
-            --text-prose: #cbd5e1;
-            --text-muted: #94a3b8;
-            --border: #1e293b;
-            --border-strong: #334155;
-            --btn-bg: #f8fafc;
-            --btn-text: #020617;
-            --btn-hover: #e2e8f0;
-            --green: #22c55e;
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
+        * {
             margin: 0;
             padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text);
-            font-family: "Inter", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-font-smoothing: antialiased;
+            color: var(--text-main);
+            line-height: 1.6;
             min-height: 100vh;
-            line-height: 1.7;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        /* next-contentlayer container: max-w-2xl mx-auto py-10 px-4 */
-        .container {
-            max-width: 672px;
-            margin: 0 auto;
-            padding: 40px 16px 64px;
-        }
-
-        /* Header: exact next-contentlayer layout */
-        header {
-            margin-bottom: 40px;
-        }
-
-        .header-bar {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
+            flex-direction: column;
         }
 
-        .mode-toggle {
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text);
-            border-radius: 6px;
-            width: 26px;
-            height: 26px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
-            flex-shrink: 0;
+        .top-bar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+            color: #ffffff;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
         }
 
-        .mode-toggle:hover {
-            background-color: var(--bg-muted);
-            border-color: var(--border-strong);
+        .badge-school {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        .mode-toggle svg {
-            width: 15px;
-            height: 15px;
-        }
-
-        nav {
-            margin-left: auto;
-            font-size: 0.875rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: var(--text-prose);
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        nav a:hover {
-            color: var(--text);
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        /* Prose Typography */
-        .prose-intro {
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 28px;
-        }
-
-        .prose-intro h1 {
-            font-size: 1.875rem;
+        .top-bar h1 {
+            font-size: 2.1rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.25;
             margin-bottom: 8px;
         }
 
-        .prose-intro p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
+        .top-bar p {
+            font-size: 1.05rem;
+            opacity: 0.9;
         }
 
-        .status-line {
+        .container {
+            max-width: 980px;
+            margin: -25px auto 40px;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Status Strip */
+        .status-strip {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             display: flex;
+            justify-content: space-around;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 12px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
+            gap: 15px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
         }
 
         .status-item {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
+            font-size: 0.92rem;
         }
 
-        .dot {
-            width: 7px;
-            height: 7px;
+        .dot-online {
+            width: 10px;
+            height: 10px;
+            background-color: var(--success);
             border-radius: 50%;
-            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+            animation: pulse 2s infinite;
         }
 
-        /* Article Blocks (Contentlayer Post Style) */
-        .articles {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
         }
 
-        article {
-            padding-bottom: 28px;
-            border-bottom: 1px solid var(--border);
+        /* HERO BOX: Direct PowerShell Launch (Both Printers) */
+        .hero-direct {
+            background: linear-gradient(135deg, #022c43 0%, #053f5e 50%, #115173 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 32px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(17, 81, 115, 0.35);
+            border: 2px solid #38bdf8;
+            position: relative;
         }
 
-        article:last-child {
-            border-bottom: none;
-        }
-
-        article h2 {
-            font-size: 1.35rem;
+        .hero-tag {
+            display: inline-block;
+            background: #fbbf24;
+            color: #78350f;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.3;
-            margin-bottom: 6px;
-            color: var(--text);
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
         }
 
-        article .lead {
-            color: var(--text-prose);
-            font-size: 0.95rem;
-            margin-bottom: 16px;
+        .hero-direct h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
-        /* Sub-items inside an article */
-        .item-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .item-block {
-            background: var(--bg-subtle);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .item-top {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .item-top h3 {
+        .hero-direct p {
             font-size: 1rem;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .item-meta {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .item-meta a {
-            color: var(--text-prose);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .item-desc {
-            font-size: 0.875rem;
-            color: var(--text-prose);
+            opacity: 0.95;
+            margin-bottom: 22px;
+            line-height: 1.5;
         }
 
         .action-row {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 15px;
             flex-wrap: wrap;
+            margin-bottom: 20px;
         }
 
-        .btn-primary {
+        .btn-launch-ps {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            gap: 10px;
+            background: #38bdf8;
+            color: #082f49;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 18px 36px;
+            border-radius: 12px;
             text-decoration: none;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: background-color 0.15s ease;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+            transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
-        .btn-primary:hover {
-            background: var(--btn-hover);
+        .btn-launch-ps:hover {
+            transform: translateY(-3px);
+            background: #7dd3fc;
+            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.6);
         }
 
-        .btn-secondary {
-            display: inline-flex;
+        /* Enable Steps Box */
+        .enable-box {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-top: 15px;
+        }
+
+        .enable-title {
+            font-size: 1.02rem;
+            color: #fde047;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: transparent;
-            color: var(--text);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            text-decoration: none;
-            border: 1px solid var(--border-strong);
-            transition: background-color 0.15s ease;
+            gap: 8px;
         }
 
-        .btn-secondary:hover {
-            background: var(--bg-muted);
+        .step-item {
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+            line-height: 1.6;
         }
 
-        /* Code Block (Prose Pre style) */
         .code-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 6px 10px;
+            gap: 12px;
+            background: #091522;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid #1e3a5f;
+            flex-wrap: wrap;
+            margin: 8px 0 12px;
         }
 
-        .code-row code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
-            color: var(--text);
+        .code-text {
+            font-family: Consolas, monospace;
+            font-size: 1.05rem;
+            color: #38bdf8;
+            font-weight: 600;
             word-break: break-all;
         }
 
-        .btn-copy {
-            background: var(--bg-muted);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 3px 9px;
-            font-size: 0.75rem;
-            font-weight: 500;
+        .btn-copy-code {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #475569;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
-        .btn-copy:hover {
-            border-color: var(--border-strong);
+        .btn-copy-code:hover {
+            background: #334155;
+            border-color: #64748b;
+        }
+
+        .step-result {
+            font-size: 0.86rem;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 8px 14px;
+            border-radius: 6px;
+            border-left: 3px solid #22c55e;
+            margin-top: 6px;
         }
 
         .kbd {
-            display: inline-block;
-            padding: 0 5px;
-            font-size: 0.78rem;
-            font-family: ui-monospace, monospace;
-            background: var(--bg-muted);
-            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.25);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* 2-Columns Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .printer-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 26px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .printer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .printer-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+        }
+
+        .icon-riso { background-color: #eff6ff; }
+        .icon-canon { background-color: #fef2f2; }
+
+        .printer-title h3 {
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ip-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
             border-radius: 4px;
         }
 
-        /* Tabs for Activation */
-        .tab-nav {
-            display: inline-flex;
-            gap: 4px;
-            background: var(--bg-muted);
-            padding: 3px;
-            border-radius: 7px;
-            border: 1px solid var(--border);
-            margin-bottom: 12px;
+        .spec-list {
+            list-style: none;
+            margin-bottom: 20px;
+            flex: 1;
         }
 
-        .tab-btn {
-            padding: 5px 12px;
-            border-radius: 5px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-        }
-
-        .tab-btn.active {
-            background: var(--bg);
-            color: var(--text);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-        }
-
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-
-        .steps-ol {
-            margin: 8px 0 12px 20px;
-            font-size: 0.875rem;
-            color: var(--text-prose);
-        }
-
-        blockquote {
-            border-left: 3px solid var(--border-strong);
-            padding-left: 12px;
-            margin-top: 12px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            font-size: 0.8rem;
-            color: var(--text-muted);
+        .spec-list li {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 8px;
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            align-items: center;
             gap: 8px;
         }
 
+        .check-icon {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .btn-card-launch {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .btn-card-launch:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-card-launch.btn-riso {
+            background-color: var(--primary);
+        }
+        .btn-card-launch.btn-riso:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-card-launch.btn-canon {
+            background-color: var(--secondary);
+        }
+        .btn-card-launch.btn-canon:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .card-code-box {
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .btn-copy-small {
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .btn-copy-small:hover {
+            background: #cbd5e1;
+        }
+
+        .offline-link {
+            display: block;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-top: 4px;
+        }
+
+        .offline-link:hover {
+            text-decoration: underline;
+            color: var(--text-main);
+        }
+
+        /* Office 2016 Box */
+        .office-box {
+            background: linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 50%, #0369a1 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.35);
+            border: 2px solid #60a5fa;
+            position: relative;
+        }
+
+        .office-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: #78350f;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .office-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .office-header p {
+            font-size: 0.96rem;
+            opacity: 0.95;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .office-steps {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        /* Thai Setup Box */
+        .thai-box {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(6, 78, 59, 0.35);
+            border: 2px solid #34d399;
+            position: relative;
+        }
+
+        .thai-badge {
+            display: inline-block;
+            background: #a7f3d0;
+            color: #065f46;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .thai-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .thai-header p {
+            font-size: 0.96rem;
+            opacity: 0.95;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .thai-steps {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        /* Font Setup Box */
+        .font-box {
+            background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #b45309 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(120, 53, 15, 0.35);
+            border: 2px solid #fbbf24;
+            position: relative;
+        }
+
+        .font-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .font-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .font-header p {
+            font-size: 0.96rem;
+            opacity: 0.95;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .font-steps {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+
+        /* Essential Apps Box */
+        .apps-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #065f46 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+            border: 2px solid #10b981;
+        }
+
+        .apps-badge {
+            display: inline-block;
+            background: #10b981;
+            color: #022c22;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .apps-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .apps-header p {
+            font-size: 0.96rem;
+            opacity: 0.95;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.97);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .app-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .app-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .app-title h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .app-source {
+            font-size: 0.78rem;
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .app-source:hover {
+            text-decoration: underline;
+        }
+
+        .app-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .btn-app-launch {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-app-launch:hover {
+            transform: translateY(-1px);
+            opacity: 0.94;
+        }
+
+        /* Activation Methods Box (MAS) */
+        .activation-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .activation-badge {
+            display: inline-block;
+            background: #f3e8ff;
+            color: #6b21a8;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border: 1px solid #d8b4fe;
+        }
+
+        .activation-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #64285b;
+            margin-bottom: 6px;
+        }
+
+        .activation-header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+        }
+
+        .tab-btn:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .tab-btn.active {
+            background-color: #64285b;
+            color: #ffffff;
+            border-color: #64285b;
+            box-shadow: 0 4px 12px rgba(100, 40, 91, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-desc {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 14px;
+        }
+
+        .activation-steps-list {
+            margin: 0 0 16px 20px;
+            line-height: 1.8;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .activation-code-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #7c3aed;
+            border-radius: 8px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .activation-code-text {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.05rem;
+            color: #0f172a;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        /* Toast Popup Notification */
         .toast {
             position: fixed;
-            bottom: 20px;
+            bottom: 30px;
             left: 50%;
-            transform: translateX(-50%) translateY(80px);
-            background: var(--btn-bg);
-            color: var(--btn-text);
-            padding: 8px 18px;
-            border-radius: 6px;
-            font-size: 0.84rem;
-            font-weight: 500;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            border: 1px solid #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 9999;
             pointer-events: none;
-            transition: all 0.2s ease;
-            z-index: 999;
         }
 
         .toast.show {
-            opacity: 1;
             transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+            background: #ffffff;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header (next-contentlayer style) -->
-        <header>
-            <div class="header-bar">
-                <button class="mode-toggle" id="modeToggle" onclick="toggleMode()" aria-label="Toggle mode" title="สลับโหมด Dark / Light">
-                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-                    </svg>
-                    <svg id="iconSun" style="display:none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                    </svg>
-                </button>
-                <nav>
-                    <a href="#printers">Printers</a>
-                    <a href="#system">System &amp; Fonts</a>
-                    <a href="#apps">Apps</a>
-                    <a href="#activation">Activation</a>
-                </nav>
-            </div>
-        </header>
 
-        <main>
-            <div class="prose-intro">
-                <h1>St. Mary School Setup Hub</h1>
-                <p>ศูนย์รวมสคริปต์ติดตั้งเครื่องพิมพ์ โปรแกรมพื้นฐาน ฟอนต์ และตั้งค่า Windows อัตโนมัติแบบ 1-Click ผ่าน PowerShell (ไร้ไฟล์ .bat / .exe)</p>
-                <div class="status-line">
-                    <span class="status-item"><span class="dot"></span> RISO 172.16.40.194</span>
-                    <span class="status-item"><span class="dot"></span> Canon 172.16.40.195</span>
-                    <span class="status-item"><span class="dot"></span> Server 172.16.0.3 (LAN)</span>
+    <div class="top-bar">
+        <span class="badge-school">ST. MARY SCHOOL CORE NETWORK</span>
+        <h1>ระบบติดตั้งเครื่องพิมพ์และโปรแกรมอัตโนมัติ (Setup Hub)</h1>
+        <p>โรงเรียนเซนต์แมรี่ อุดรธานี | ไดรเวอร์แท้ ตั้งค่า 2 หน้า (Duplex), กระดาษ A4 และโปรแกรมพื้นฐาน</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Live Status Bar -->
+        <div class="status-strip">
+            <div class="status-item">
+                <span class="dot-online"></span>
+                <span>RISO ORPHIS (172.16.40.194): <strong>พร้อมใช้งาน</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="dot-online"></span>
+                <span>Canon 4545i (172.16.40.195): <strong>พร้อมใช้งาน</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="dot-online"></span>
+                <span>Server (172.16.0.3): <strong>LAN Gigabit ความเร็วสูง</strong></span>
+            </div>
+        </div>
+
+        <!-- HERO BOX: Direct PowerShell Launch (Both Printers) -->
+        <div class="hero-direct">
+            <span class="hero-tag">⭐ ไร้ไฟล์ .bat | ไร้ไฟล์ .exe | คลิกเปิด PowerShell ทันที</span>
+            <h2>⚡ คลิกเปิด PowerShell ติดตั้งเครื่องพิมพ์ 2 เครื่องพร้อมกัน (All-in-One)</h2>
+            <p>คลิกปุ่มสีฟ้าด้านล่าง เบราว์เซอร์จะเด้งเปิด <strong>Windows PowerShell</strong> ขึ้นมาติดตั้งเครื่องพิมพ์ <strong>RISO FW1230</strong> (ห้องพิมพ์) และ <strong>Canon 4545i</strong> (ห้องถ่าย) ให้อัตโนมัติจนเสร็จ 100% โดยไม่ต้องโหลดไฟล์ใดๆ</p>
+
+            <div class="action-row">
+                <a href="smprinter://both" class="btn-launch-ps">
+                    ⚡ คลิกเปิด PowerShell ติดตั้ง 2 เครื่องทันที
+                </a>
+            </div>
+
+            <!-- Steps for other computers that don't have protocol yet -->
+            <div class="enable-box">
+                <div class="enable-title">
+                    💡 สำหรับเครื่องอื่นที่กดปุ่มด้านบนแล้วไม่เด้ง (เปิดระบบแค่ครั้งเดียว ใช้ได้ตลอดไป):
+                </div>
+                
+                <div class="step-item">
+                    <strong>1.</strong> กดปุ่ม <span class="kbd">⊞ Win</span> + <span class="kbd">R</span> บนคีย์บอร์ด (หน้าต่าง Run จะเด้งขึ้นมามุมซ้ายล่าง)
+                </div>
+                
+                <div class="step-item">
+                    <strong>2.</strong> วางคำสั่งนี้ลงไป แล้วกด <span class="kbd">Enter</span>:
+                </div>
+
+                <div class="code-row">
+                    <span class="code-text" id="enableCmd">powershell irm 172.16.0.3/printer/enable.ps1|iex</span>
+                    <button class="btn-copy-code" onclick="copyCode('enableCmd', this)">
+                        📋 คัดลอกคำสั่ง
+                    </button>
+                </div>
+
+                <div class="step-result">
+                    <strong>3.</strong> หน้าต่างสีฟ้าจะเด้งขึ้นมา 1 วินาที ขึ้นข้อความ: 
+                    <code>[+] Web 1-Click Protocol (smprinter://) Enabled Successfully!</code> 
+                    แล้วปิดตัวเองอัตโนมัติ &rarr; หลังจากนั้นจะสามารถกดปุ่มสีฟ้าด้านบนเพื่อติดตั้งได้ตลอดไปทันที!
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 Columns Grid for Individual Printers (Separate Install) -->
+        <div class="cards-grid">
+            
+            <!-- Card 1: RISO -->
+            <div class="printer-card">
+                <div class="printer-header">
+                    <div class="icon-box icon-riso">🖨️</div>
+                    <div class="printer-title">
+                        <h3>RISO ORPHIS FW1230</h3>
+                        <span class="ip-tag">IP: 172.16.40.194 (ห้องพิมพ์)</span>
+                    </div>
+                </div>
+                <div class="printer-body">
+                    <ul class="spec-list">
+                        <li><span class="check-icon">✓</span> เครื่องพิมพ์ความเร็วสูง 120 แผ่น/นาที</li>
+                        <li><span class="check-icon">✓</span> ตั้งค่าพิมพ์ 2 หน้าอัตโนมัติ (Duplex) ให้แล้ว</li>
+                        <li><span class="check-icon">✓</span> ขนาดกระดาษมาตรฐาน A4 และระบบเลือกถาดพิมพ์</li>
+                        <li><span class="check-icon">✓</span> ไดรเวอร์ต้นฉบับแท้ 64-bit WHQL</li>
+                    </ul>
+                </div>
+                <div class="printer-footer">
+                    <!-- Separate Web 1-Click for RISO -->
+                    <a href="smprinter://riso" class="btn-card-launch btn-riso">
+                        ⚡ คลิกเปิด PowerShell ติดตั้งเฉพาะ RISO
+                    </a>
+                    <div class="card-code-box">
+                        <span id="risoCmd">powershell irm 172.16.0.3/printer/riso.ps1|iex</span>
+                        <button class="btn-copy-small" onclick="copyCode('risoCmd', this)">📋 ก็อปปี้</button>
+                    </div>
+                    <a href="RISO_FW1230.zip" class="offline-link">📦 ดาวน์โหลดตัวเต็ม Zip สำหรับออฟไลน์ (9.6 MB)</a>
                 </div>
             </div>
 
-            <div class="articles">
-                <!-- Article 1: Network Printers -->
-                <article id="printers">
-                    <h2>Network Printers (RISO &amp; Canon)</h2>
-                    <p class="lead">ติดตั้งไดรเวอร์แท้พร้อมตั้งค่าพิมพ์ 2 หน้า (Duplex) และกระดาษ A4 อัตโนมัติ</p>
-
-                    <div class="item-list">
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>ติดตั้ง 2 เครื่องพร้อมกัน (All-in-One)</h3>
-                                <span class="item-meta">RISO FW1230 + Canon 4545i</span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://both" class="btn-primary">⚡ คลิกเปิด PowerShell ติดตั้ง 2 เครื่องทันที</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="bothCmd">powershell irm 172.16.0.3/printer/both.ps1|iex</code>
-                                <button class="btn-copy" onclick="copyCode('bothCmd', this)">คัดลอก</button>
-                            </div>
-                            <blockquote>
-                                💡 สำหรับเครื่องใหม่ที่กดปุ่มแล้วไม่เด้ง: กด <span class="kbd">Win</span> + <span class="kbd">R</span> วางคำสั่งเปิดระบบ 1 ครั้งด้านล่างแล้วกด Enter
-                            </blockquote>
-                            <div class="code-row">
-                                <code id="enableCmd">powershell irm 172.16.0.3/printer/enable.ps1|iex</code>
-                                <button class="btn-copy" onclick="copyCode('enableCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>RISO ORPHIS FW1230</h3>
-                                <span class="item-meta">172.16.40.194 · ห้องพิมพ์</span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://riso" class="btn-primary">⚡ ติดตั้งเฉพาะ RISO</a>
-                                <a href="RISO_FW1230.zip" class="btn-secondary">📦 Zip ออฟไลน์ (9.6 MB)</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="risoCmd">powershell irm 172.16.0.3/printer/riso.ps1|iex</code>
-                                <button class="btn-copy" onclick="copyCode('risoCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>Canon iR-ADV 4545i</h3>
-                                <span class="item-meta">172.16.40.195 · ห้องถ่าย</span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://canon" class="btn-primary">⚡ ติดตั้งเฉพาะ Canon</a>
-                                <a href="Canon_4545i.zip" class="btn-secondary">📦 Zip ออฟไลน์ (41.3 MB)</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="canonCmd">powershell irm 172.16.0.3/printer/canon.ps1|iex</code>
-                                <button class="btn-copy" onclick="copyCode('canonCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
+            <!-- Card 2: Canon -->
+            <div class="printer-card">
+                <div class="printer-header">
+                    <div class="icon-box icon-canon">📠</div>
+                    <div class="printer-title">
+                        <h3>Canon iR-ADV 4545i</h3>
+                        <span class="ip-tag">IP: 172.16.40.195 (ห้องถ่าย)</span>
                     </div>
-                </article>
-
-                <!-- Article 2: System, Fonts & Office -->
-                <article id="system">
-                    <h2>System Setup, Fonts &amp; Office 2016</h2>
-                    <p class="lead">สคริปต์ตั้งค่าระบบ Windows ภาษาไทย ติดตั้งฟอนต์ 825 แบบอักษร และ Microsoft Office 2016 Light</p>
-
-                    <div class="item-list">
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>ภาษาไทย (ปุ่ม ~) &amp; โซนเวลาประเทศไทย</h3>
-                                <span class="item-meta">UTC+07:00 Bangkok</span>
-                            </div>
-                            <p class="item-desc">ปรับโซนเวลาไทย ซิงค์นาฬิกา เพิ่มแป้นพิมพ์ไทย และตั้งปุ่มตัวหนอน <span class="kbd">~</span> สลับภาษา</p>
-                            <div class="action-row">
-                                <a href="smprinter://thai" class="btn-primary">⚡ ตั้งค่าเวลาไทย &amp; ปุ่ม ~ ทันที</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="thaiCmd">irm http://172.16.0.3/printer/thai.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('thaiCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>ชุดฟอนต์มาตรฐาน (825 ฟอนต์)</h3>
-                                <span class="item-meta">DB Fonts · สารบัญ · ลายมือ</span>
-                            </div>
-                            <p class="item-desc">ดาวน์โหลดผ่าน LAN ความเร็วสูง Export ตรงเข้า Windows Fonts พร้อมใช้งานใน ~10 วินาที</p>
-                            <div class="action-row">
-                                <a href="smprinter://font" class="btn-primary">⚡ ติดตั้งฟอนต์ทั้งหมดทันที</a>
-                                <a href="font.zip" class="btn-secondary">📦 font.zip (406 MB)</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="fontCmd">irm http://172.16.0.3/printer/fonts.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('fontCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>Microsoft Office 2016 Light</h3>
-                                <span class="item-meta">Word · Excel · PowerPoint (32-bit TH/EN)</span>
-                            </div>
-                            <p class="item-desc">ติดตั้ง Office ชุดพื้นฐานผ่าน ODT พร้อมตั้งเวลาไทยและปุ่ม <span class="kbd">~</span> ให้อัตโนมัติ</p>
-                            <div class="action-row">
-                                <a href="smprinter://office" class="btn-primary">⚡ ติดตั้ง Office 2016 + ตั้งค่า Windows ทันที</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="officeCmd">irm http://172.16.0.3/printer/office2016.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('officeCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
+                </div>
+                <div class="printer-body">
+                    <ul class="spec-list">
+                        <li><span class="check-icon">✓</span> เครื่องถ่ายเอกสารและพิมพ์งานมัลติฟังก์ชัน</li>
+                        <li><span class="check-icon">✓</span> ตั้งค่าพิมพ์ 2 หน้าอัตโนมัติ (Duplex) ให้แล้ว</li>
+                        <li><span class="check-icon">✓</span> รองรับกระดาษ A4 / A3 ความละเอียดสูง 600 DPI</li>
+                        <li><span class="check-icon">✓</span> ไดรเวอร์แท้ Canon Generic Plus UFR II (V3.50)</li>
+                    </ul>
+                </div>
+                <div class="printer-footer">
+                    <!-- Separate Web 1-Click for Canon -->
+                    <a href="smprinter://canon" class="btn-card-launch btn-canon">
+                        ⚡ คลิกเปิด PowerShell ติดตั้งเฉพาะ Canon
+                    </a>
+                    <div class="card-code-box">
+                        <span id="canonCmd">powershell irm 172.16.0.3/printer/canon.ps1|iex</span>
+                        <button class="btn-copy-small" onclick="copyCode('canonCmd', this)">📋 ก็อปปี้</button>
                     </div>
-                </article>
-
-                <!-- Article 3: Essential Software -->
-                <article id="apps">
-                    <h2>Essential Software (Official Direct Links)</h2>
-                    <p class="lead">ดาวน์โหลดและติดตั้งโปรแกรมที่จำเป็นจากเซิร์ฟเวอร์ผู้พัฒนาโดยตรง (Official CDN) ในคลิกเดียว</p>
-
-                    <div class="item-list">
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>ติดตั้งชุดโปรแกรมพื้นฐานรวม (All-in-One Pack)</h3>
-                                <span class="item-meta">Chrome + LINE PC + 7-Zip + VLC</span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-all" class="btn-primary">⚡ คลิกเปิด PowerShell ติดตั้งชุดโปรแกรมพื้นฐานทันที</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="appsAllCmd">irm http://172.16.0.3/printer/apps.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('appsAllCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>LINE PC</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://www.line.me/th/" target="_blank">line.me/th/ ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-line" class="btn-primary">⚡ ติดตั้ง LINE PC</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="lineCmd">irm http://172.16.0.3/printer/line.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('lineCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>Google Chrome</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://www.google.com/chrome/" target="_blank">google.com/chrome ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-chrome" class="btn-primary">⚡ ติดตั้ง Chrome</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="chromeCmd">irm http://172.16.0.3/printer/chrome.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('chromeCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>VLC media player (64-bit)</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://www.videolan.org/vlc/" target="_blank">videolan.org/vlc ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-vlc" class="btn-primary">⚡ ติดตั้ง VLC</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="vlcCmd">irm http://172.16.0.3/printer/vlc.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('vlcCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>Zoom Workplace</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://zoom.us/" target="_blank">zoom.us ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-zoom" class="btn-primary">⚡ ติดตั้ง Zoom</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="zoomCmd">irm http://172.16.0.3/printer/zoom.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('zoomCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>7-Zip (64-bit)</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://www.7-zip.org/" target="_blank">7-zip.org ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-7zip" class="btn-primary">⚡ ติดตั้ง 7-Zip</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="zip7Cmd">irm http://172.16.0.3/printer/7zip.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('zip7Cmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-
-                        <div class="item-block">
-                            <div class="item-top">
-                                <h3>WinRAR (64-bit)</h3>
-                                <span class="item-meta">ต้นฉบับ: <a href="https://www.win-rar.com/" target="_blank">win-rar.com ↗</a></span>
-                            </div>
-                            <div class="action-row">
-                                <a href="smprinter://app-winrar" class="btn-primary">⚡ ติดตั้ง WinRAR</a>
-                            </div>
-                            <div class="code-row">
-                                <code id="winrarCmd">irm http://172.16.0.3/printer/winrar.ps1 | iex</code>
-                                <button class="btn-copy" onclick="copyCode('winrarCmd', this)">คัดลอก</button>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Article 4: Activation Methods -->
-                <article id="activation">
-                    <h2>Activation Methods (MAS)</h2>
-                    <p class="lead">วิธีเปิดใช้งานลิขสิทธิ์ Windows และ Microsoft Office อัตโนมัติ</p>
-
-                    <div class="item-block">
-                        <div class="tab-nav">
-                            <button class="tab-btn active" id="tabBtn1" onclick="switchActivationTab('method1')">
-                                Method 1: PowerShell (Recommended)
-                            </button>
-                            <button class="tab-btn" id="tabBtn2" onclick="switchActivationTab('method2')">
-                                Method 2: Traditional (Offline)
-                            </button>
-                        </div>
-
-                        <div id="tabContent1" class="tab-content active">
-                            <p class="item-desc" style="margin-bottom: 10px;">
-                                This method is the most convenient and works on Windows 8.1, 10, and 11.
-                            </p>
-                            <div class="action-row" style="margin-bottom: 10px;">
-                                <a href="smprinter://activate" class="btn-primary">⚡ คลิกเปิด PowerShell เพื่อ Activate ทันที</a>
-                            </div>
-                            <ol class="steps-ol">
-                                <li>Click the <strong>Start Menu</strong>, type <span class="kbd">PowerShell</span>, and open it.</li>
-                                <li>Copy and paste the code below and press <strong>Enter</strong>.</li>
-                            </ol>
-                            <div class="code-row">
-                                <code id="masCmd">irm https://get.activated.win | iex</code>
-                                <button class="btn-copy" onclick="copyCode('masCmd', this)">คัดลอก</button>
-                            </div>
-                            <blockquote>
-                                💡 เมื่อหน้าต่าง MAS ปรากฏขึ้น: กด <strong>[1] HWID</strong> เพื่อเปิดใช้งาน Windows 10/11 ถาวร หรือกด <strong>[2] Ohook</strong> เพื่อเปิดใช้งาน Microsoft Office ถาวร
-                            </blockquote>
-                        </div>
-
-                        <div id="tabContent2" class="tab-content">
-                            <p class="item-desc">สำหรับเครื่องที่ต่อเฉพาะสาย LAN โรงเรียน (ไม่ได้ออกอินเทอร์เน็ต):</p>
-                            <ol class="steps-ol">
-                                <li>ดาวน์โหลดชุดไฟล์สคริปต์ออฟไลน์จากเซิร์ฟเวอร์โรงเรียน</li>
-                                <li>คลิกขวาที่ไฟล์ Zip แล้วเลือก <strong>Extract All</strong></li>
-                                <li>ดับเบิ้ลคลิกไฟล์ <strong>MAS_AIO.cmd</strong> แล้วเลือกกดเลข <strong>[1]</strong> หรือ <strong>[2]</strong></li>
-                            </ol>
-                            <a href="MAS_Offline.zip" class="btn-secondary">📦 ดาวน์โหลด MAS Offline Package (746 KB)</a>
-                        </div>
-                    </div>
-                </article>
+                    <a href="Canon_4545i.zip" class="offline-link">📦 ดาวน์โหลดตัวเต็ม Zip สำหรับออฟไลน์ (41.3 MB)</a>
+                </div>
             </div>
-        </main>
 
-        <footer>
-            <span>© 2026 งานเทคโนโลยีสารสนเทศ โรงเรียนเซนต์แมรี่ อุดรธานี</span>
-            <span>St. Mary School Core Network</span>
-        </footer>
+        </div>
+
+        <!-- SECTION: Thai Keyboard (~) & Timezone Setup -->
+        <div class="thai-box">
+            <div class="thai-header">
+                <span class="thai-badge">🇹🇭 ตั้งค่าระบบ Windows</span>
+                <h2>ตั้งค่าภาษาไทย (ปุ่ม ~) + โซนเวลาประเทศไทย (Bangkok UTC+07:00)</h2>
+                <p>สคริปต์อัตโนมัติสำหรับเครื่องคอมพิวเตอร์ทั่วไป: ปรับโซนเวลาไทย (UTC+07:00) และซิงค์นาฬิกาให้ตรงอัตโนมัติ + ตั้งค่าปุ่มตัวหนอน (~) สำหรับสลับภาษาไทย-อังกฤษ โดยไม่ต้องติดตั้ง Office ใหม่</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <a href="smprinter://thai" class="btn-launch-ps" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                    ⚡ คลิกเปิด PowerShell ตั้งค่าเวลาไทย & ปุ่ม ~ ทันที
+                </a>
+            </div>
+
+            <div class="thai-steps">
+                <div class="step-item">
+                    <strong>1.</strong> ที่เครื่องคอมพิวเตอร์ปลายทาง (ต่อสาย LAN หรือ Wi-Fi โรงเรียน)
+                </div>
+                <div class="step-item">
+                    <strong>2.</strong> กดปุ่ม <span class="kbd">⊞ Win</span> + <span class="kbd">R</span> หรือเปิด PowerShell แล้ววางคำสั่งนี้แล้วกด <span class="kbd">Enter</span>:
+                </div>
+
+                <div class="code-row">
+                    <span class="code-text" id="thaiCmd">irm http://172.16.0.3/printer/thai.ps1 | iex</span>
+                    <button class="btn-copy-code" onclick="copyCode('thaiCmd', this)">
+                        📋 คัดลอกคำสั่ง
+                    </button>
+                </div>
+
+                <div class="step-result" style="border-left-color: #34d399; background: rgba(15, 23, 42, 0.7); color: #f1f5f9;">
+                    💡 <strong>ผลลัพธ์:</strong> ปรับโซนเวลาเป็นไทย (UTC+07:00) + ซิงค์เวลากับ Time Server + เพิ่มแป้นพิมพ์ไทย + ตั้งค่าปุ่มตัวหนอน <span class="kbd">~</span> ให้สลับภาษาไทย-อังกฤษ พร้อมใช้งานได้ทันที
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: Thai Fonts Installer -->
+        <div class="font-box">
+            <div class="font-header">
+                <span class="font-badge">🔤 ติดตั้งฟอนต์ระบบ</span>
+                <h2>ติดตั้งชุดแบบอักษรฟอนต์มาตรฐาน (Thai & School Fonts)</h2>
+                <p>สคริปต์อัตโนมัติสำหรับติดตั้งชุดฟอนต์ไทยมาตรฐาน (DB Fonts, ฟอนต์สารบัญ, ฟอนต์ลายมือ และแบบอักษรสำหรับงานพิมพ์): คัดลอกลง Windows Fonts, ลงทะเบียน Registry และกระจายสัญญาณระบบให้ Word, Excel, Photoshop ใช้งานได้ทันที</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <a href="smprinter://font" class="btn-launch-ps" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);">
+                    ⚡ คลิกเปิด PowerShell ติดตั้งฟอนต์ทั้งหมดลงเครื่องทันที
+                </a>
+            </div>
+
+            <div class="font-steps">
+                <div class="step-item">
+                    <strong>1.</strong> ที่เครื่องคอมพิวเตอร์ปลายทาง (ต่อเน็ตหรือสาย LAN โรงเรียน)
+                </div>
+                <div class="step-item">
+                    <strong>2.</strong> เปิด Windows PowerShell (Admin) แล้ววางคำสั่งนี้แล้วกด <span class="kbd">Enter</span>:
+                </div>
+
+                <div class="code-row">
+                    <span class="code-text" id="fontCmd">irm http://172.16.0.3/printer/fonts.ps1 | iex</span>
+                    <button class="btn-copy-code" onclick="copyCode('fontCmd', this)">
+                        📋 คัดลอกคำสั่ง
+                    </button>
+                </div>
+
+                <div class="step-result" style="border-left-color: #fbbf24; background: rgba(15, 23, 42, 0.7); color: #f1f5f9;">
+                    💡 <strong>ผลลัพธ์:</strong> ดาวน์โหลดไฟล์ `font.zip` จากเซิร์ฟเวอร์โรงเรียน ติดตั้งแบบอักษรทั้งหมดลงใน `C:\Windows\Fonts` และเปิดใช้งานให้แอปพลิเคชันมองเห็นฟอนต์ทันทีโดยไม่ต้องรีสตาร์ทเครื่อง
+                </div>
+
+                <div style="margin-top: 14px; text-align: center;">
+                    <a href="font.zip" class="offline-link" style="color: #fde68a;">📦 ดาวน์โหลดชุดฟอนต์ font.zip สำหรับติดตั้งแบบแมนนวล (406 MB)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: Office 2016 & Windows Setup -->
+        <div class="office-box">
+            <div class="office-header">
+                <span class="office-badge">📦 ติดตั้งโปรแกรมพื้นฐาน & ตั้งค่า Windows</span>
+                <h2>ติดตั้ง Microsoft Office 2016 Light (Word, Excel, PowerPoint)</h2>
+                <p>สคริปต์อัตโนมัติชุดใหม่ (แก้ไขปัญหา UnsupportedVolumeProducts เรียบร้อยแล้ว): ปรับโซนเวลาไทย (UTC+07:00) + ตั้งปุ่มตัวหนอน (~) สลับภาษา + ดาวน์โหลดและติดตั้ง Word, Excel, PowerPoint 32-bit (TH/EN) ให้อัตโนมัติทันที</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <a href="smprinter://office" class="btn-launch-ps" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                    ⚡ คลิกเปิด PowerShell ติดตั้ง Office 2016 + ตั้งค่า Windows ทันที
+                </a>
+            </div>
+
+            <div class="office-steps">
+                <div class="step-item">
+                    <strong>1.</strong> ที่เครื่องคอมพิวเตอร์ปลายทาง (ต่อเน็ตหรือสาย LAN วงโรงเรียน)
+                </div>
+                <div class="step-item">
+                    <strong>2.</strong> คลิกขวาที่ปุ่ม Start &gt; เลือก <strong>Windows PowerShell (Admin)</strong> หรือ <strong>Terminal (Admin)</strong>
+                </div>
+                <div class="step-item">
+                    <strong>3.</strong> วางคำสั่งนี้แล้วกด <span class="kbd">Enter</span>:
+                </div>
+
+                <div class="code-row">
+                    <span class="code-text" id="officeCmd">irm http://172.16.0.3/printer/office2016.ps1 | iex</span>
+                    <button class="btn-copy-code" onclick="copyCode('officeCmd', this)">
+                        📋 คัดลอกคำสั่ง
+                    </button>
+                </div>
+
+                <div class="step-result" style="border-left-color: #38bdf8; background: rgba(15, 23, 42, 0.7); color: #f1f5f9;">
+                    💡 <strong>ผลลัพธ์:</strong> ระบบจะปรับเวลาเป็นไทย + ตั้งปุ่ม <span class="kbd">~</span> สลับภาษา + ดาวน์โหลดติดตั้ง <em>Word, Excel, PowerPoint</em> ให้อัตโนมัติทันที
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: Essential Apps (Official Direct Links) -->
+        <div class="apps-box" id="appsSection">
+            <div class="apps-header">
+                <span class="apps-badge">🚀 ติดตั้งโปรแกรมพื้นฐาน (ลิงก์ตรงจากเว็บต้นฉบับ)</span>
+                <h2>ติดตั้งโปรแกรมที่จำเป็นสำหรับคอมพิวเตอร์ครู &amp; ห้องเรียน (1-Click)</h2>
+                <p>ดาวน์โหลดและติดตั้งจากเซิร์ฟเวอร์ผู้พัฒนาโดยตรง (Official CDN) ปลอดภัย 100% เวอร์ชันล่าสุดเสมอ คลิกเดียวติดตั้งอัตโนมัติทันที</p>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <a href="smprinter://app-all" class="btn-launch-ps" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    ⚡ คลิกเปิด PowerShell ติดตั้งชุดโปรแกรมพื้นฐาน (Chrome + LINE + 7-Zip + VLC)
+                </a>
+            </div>
+
+            <div class="code-row" style="margin-bottom: 10px;">
+                <span class="code-text" id="appsAllCmd">irm http://172.16.0.3/printer/apps.ps1 | iex</span>
+                <button class="btn-copy-code" onclick="copyCode('appsAllCmd', this)">
+                    📋 คัดลอกคำสั่ง
+                </button>
+            </div>
+
+            <div class="apps-grid">
+                <!-- LINE PC -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #dcfce7; color: #16a34a;">💬</div>
+                            <div class="app-title">
+                                <h4>LINE PC</h4>
+                                <a href="https://www.line.me/th/" target="_blank" class="app-source">ต้นฉบับ: line.me/th/ ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">โปรแกรมแชทและส่งไฟล์งานสำหรับครูและเจ้าหน้าที่ (ติดตั้งอัตโนมัติจาก desktop.line-scdn.net)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-line" class="btn-app-launch" style="background: #06c755;">⚡ คลิกเดียวติดตั้ง LINE PC</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="lineCmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/line.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('lineCmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Chrome -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #dbeafe; color: #2563eb;">🌐</div>
+                            <div class="app-title">
+                                <h4>Google Chrome</h4>
+                                <a href="https://www.google.com/chrome/" target="_blank" class="app-source">ต้นฉบับ: google.com/chrome ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">เว็บเบราว์เซอร์หลักสำหรับใช้งานระบบโรงเรียนและ Google Workspace (dl.google.com)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-chrome" class="btn-app-launch" style="background: #2563eb;">⚡ คลิกเดียวติดตั้ง Chrome</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="chromeCmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/chrome.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('chromeCmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VLC media player -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #ffedd5; color: #ea580c;">🎬</div>
+                            <div class="app-title">
+                                <h4>VLC media player</h4>
+                                <a href="https://www.videolan.org/vlc/" target="_blank" class="app-source">ต้นฉบับ: videolan.org/vlc ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">โปรแกรมเล่นไฟล์วิดีโอและเสียงครบทุกนามสกุล ฟรี ไม่มีโฆษณา (get.videolan.org)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-vlc" class="btn-app-launch" style="background: #ea580c;">⚡ คลิกเดียวติดตั้ง VLC</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="vlcCmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/vlc.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('vlcCmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zoom Workplace -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #e0f2fe; color: #0284c7;">📹</div>
+                            <div class="app-title">
+                                <h4>Zoom Workplace</h4>
+                                <a href="https://zoom.us/" target="_blank" class="app-source">ต้นฉบับ: zoom.us ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">โปรแกรมประชุมออนไลน์และการเรียนการสอนทางไกล (zoom.us/client/latest)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-zoom" class="btn-app-launch" style="background: #0284c7;">⚡ คลิกเดียวติดตั้ง Zoom</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="zoomCmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/zoom.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('zoomCmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7-Zip -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #f1f5f9; color: #334155;">📦</div>
+                            <div class="app-title">
+                                <h4>7-Zip (64-bit)</h4>
+                                <a href="https://www.7-zip.org/" target="_blank" class="app-source">ต้นฉบับ: 7-zip.org ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">โปรแกรมบีบอัดและแตกไฟล์ .zip / .rar ฟรีและรวดเร็ว (7-zip.org)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-7zip" class="btn-app-launch" style="background: #334155;">⚡ คลิกเดียวติดตั้ง 7-Zip</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="zip7Cmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/7zip.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('zip7Cmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WinRAR -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon" style="background: #f3e8ff; color: #7e22ce;">🗜️</div>
+                            <div class="app-title">
+                                <h4>WinRAR (64-bit)</h4>
+                                <a href="https://www.win-rar.com/" target="_blank" class="app-source">ต้นฉบับ: win-rar.com ↗</a>
+                            </div>
+                        </div>
+                        <p class="app-desc">โปรแกรมแตกไฟล์ยอดนิยม รองรับ .rar และ .zip ทุกเวอร์ชัน (win-rar.com)</p>
+                    </div>
+                    <div>
+                        <a href="smprinter://app-winrar" class="btn-app-launch" style="background: #7e22ce;">⚡ คลิกเดียวติดตั้ง WinRAR</a>
+                        <div class="card-code-box" style="margin-bottom: 0;">
+                            <span id="winrarCmd" style="font-size:0.75rem;">irm 172.16.0.3/printer/winrar.ps1|iex</span>
+                            <button class="btn-copy-small" onclick="copyCode('winrarCmd', this)">📋 ก็อปปี้</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW SECTION: Activation Methods (MAS) -->
+        <div class="activation-box">
+            <div class="activation-header">
+                <span class="activation-badge">🔑 Windows & Office Activation</span>
+                <h2>Activation Methods</h2>
+                <p>วิธีเปิดใช้งานลิขสิทธิ์ Windows และ Microsoft Office อัตโนมัติ (Microsoft Activation Scripts - MAS)</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" id="tabBtn1" onclick="switchActivationTab('method1')">
+                    Method 1: PowerShell (Recommended)
+                </button>
+                <button class="tab-btn" id="tabBtn2" onclick="switchActivationTab('method2')">
+                    Method 2: Traditional (Offline)
+                </button>
+            </div>
+
+            <!-- Tab 1: PowerShell (Recommended) -->
+            <div id="tabContent1" class="tab-content active">
+                <p class="tab-desc">This method is the most convenient and works on Windows 8.1, 10, and 11.</p>
+
+                <div style="margin-bottom: 16px;">
+                    <a href="smprinter://activate" class="btn-launch-ps" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
+                        ⚡ คลิกเปิด PowerShell เพื่อเปิดใช้งาน (Activate) ทันที
+                    </a>
+                </div>
+
+                <ol class="activation-steps-list">
+                    <li>Click the <strong>Start Menu</strong>, type <span class="kbd">PowerShell</span>, and open it.</li>
+                    <li>Copy and paste the code below and press <strong>Enter</strong>.</li>
+                </ol>
+
+                <div class="activation-code-box">
+                    <span class="activation-code-text" id="masCmd">irm https://get.activated.win | iex</span>
+                    <button class="btn-copy-code" onclick="copyCode('masCmd', this)">
+                        📋 คัดลอกคำสั่ง
+                    </button>
+                </div>
+
+                <div class="step-result" style="border-left-color: #8b5cf6; background: #f5f3ff; color: #4c1d95;">
+                    💡 <strong>คำแนะนำการใช้งาน:</strong> เมื่อหน้าต่าง MAS ปรากฏขึ้น ให้กดตัวเลขบนคีย์บอร์ดตามต้องการ:<br>
+                    &nbsp;&nbsp;• กดเลข <strong>[1] HWID</strong> เพื่อเปิดใช้งาน Windows 10/11 ลิขสิทธิ์ดิจิทัลถาวรผูกกับเมนบอร์ด<br>
+                    &nbsp;&nbsp;• กดเลข <strong>[2] Ohook</strong> เพื่อเปิดใช้งาน Microsoft Office (ทุกเวอร์ชัน) ถาวร
+                </div>
+            </div>
+
+            <!-- Tab 2: Traditional (Offline) -->
+            <div id="tabContent2" class="tab-content">
+                <p class="tab-desc">สำหรับเครื่องคอมพิวเตอร์ที่ไม่ได้ต่อเน็ตออกภายนอก (ต่อเฉพาะสาย LAN เครือข่ายภายในโรงเรียน):</p>
+                <ol class="activation-steps-list">
+                    <li>ดาวน์โหลดชุดไฟล์สคริปต์ออฟไลน์จากเซิร์ฟเวอร์โรงเรียนด้านล่างนี้</li>
+                    <li>คลิกขวาที่ไฟล์ Zip แล้วเลือก <strong>Extract All (แตกไฟล์ทั้งหมด)</strong></li>
+                    <li>เข้าไปที่โฟลเดอร์ ดับเบิ้ลคลิกไฟล์ <strong>MAS_AIO.cmd</strong> เพื่อเปิดหน้าต่างเมนู แล้วเลือกกดเลข <strong>[1]</strong> หรือ <strong>[2]</strong></li>
+                </ol>
+
+                <div style="margin: 16px 0 10px 0;">
+                    <a href="MAS_Offline.zip" class="btn-card-launch" style="background-color: #7c3aed; display: inline-flex; width: auto; padding: 12px 24px; gap: 8px; text-decoration: none; align-items: center;">
+                        📦 ดาวน์โหลด MAS Offline Package (746 KB)
+                    </a>
+                </div>
+            </div>
+        </div>
+
     </div>
 
+    <!-- Toast Notification Popup -->
     <div id="toast" class="toast">
-        <span id="toastMsg">✅ คัดลอกคำสั่งเรียบร้อยแล้ว</span>
+        <span id="toastMsg">✅ คัดลอกคำสั่งเรียบร้อยแล้ว!</span>
     </div>
+
+    <footer>
+        งานเทคโนโลยีสารสนเทศ โรงเรียนเซนต์แมรี่ อุดรธานี &copy; 2026 | St. Mary School Core Network Infrastructure
+    </footer>
 
     <script>
-        function updateToggleIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
-            document.getElementById('iconMoon').style.display = isDark ? 'none' : 'block';
-            document.getElementById('iconSun').style.display = isDark ? 'block' : 'none';
-        }
-
-        function toggleMode() {
-            const c = document.documentElement.classList;
-            const next = c.contains('dark') ? 'light' : 'dark';
-            c.remove('light', 'dark');
-            c.add(next);
-            document.documentElement.style.colorScheme = next;
-            try { localStorage.setItem('theme', next); } catch (e) {}
-            updateToggleIcon();
-        }
-
-        updateToggleIcon();
-
         function switchActivationTab(method) {
-            const isM1 = method === 'method1';
-            document.getElementById('tabBtn1').classList.toggle('active', isM1);
-            document.getElementById('tabBtn2').classList.toggle('active', !isM1);
-            document.getElementById('tabContent1').classList.toggle('active', isM1);
-            document.getElementById('tabContent2').classList.toggle('active', !isM1);
+            const btn1 = document.getElementById('tabBtn1');
+            const btn2 = document.getElementById('tabBtn2');
+            const content1 = document.getElementById('tabContent1');
+            const content2 = document.getElementById('tabContent2');
+
+            if (method === 'method1') {
+                btn1.classList.add('active');
+                btn2.classList.remove('active');
+                content1.classList.add('active');
+                content2.classList.remove('active');
+            } else {
+                btn2.classList.add('active');
+                btn1.classList.remove('active');
+                content2.classList.add('active');
+                content1.classList.remove('active');
+            }
         }
 
         function copyCode(elementId, btnElement) {
             const textEl = document.getElementById(elementId);
             if (!textEl) return;
             const text = textEl.innerText.trim();
+
+            // 1. Try modern Clipboard API if available and in secure context
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => onCopySuccess(btnElement)).catch(() => fallbackCopy(text, btnElement));
+                navigator.clipboard.writeText(text).then(() => {
+                    onCopySuccess(btnElement);
+                }).catch(() => {
+                    fallbackCopy(text, btnElement);
+                });
             } else {
+                // 2. Fallback using execCommand for HTTP LAN / IP addresses
                 fallbackCopy(text, btnElement);
             }
         }
@@ -793,9 +1337,14 @@
             textarea.focus();
             textarea.select();
             textarea.setSelectionRange(0, 99999);
+
             try {
-                if (document.execCommand('copy')) onCopySuccess(btnElement);
-                else prompt('กรุณากด Ctrl+C เพื่อคัดลอกคำสั่งนี้:', text);
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    onCopySuccess(btnElement);
+                } else {
+                    prompt('กรุณากด Ctrl+C เพื่อคัดลอกคำสั่งนี้:', text);
+                }
             } catch (err) {
                 prompt('กรุณากด Ctrl+C เพื่อคัดลอกคำสั่งนี้:', text);
             }
@@ -804,22 +1353,35 @@
 
         function onCopySuccess(btnElement) {
             if (btnElement) {
-                const orig = btnElement.innerText;
-                btnElement.innerText = '✓ คัดลอกแล้ว';
-                setTimeout(() => { btnElement.innerText = orig; }, 1800);
+                const origHtml = btnElement.innerHTML;
+                btnElement.innerHTML = '✅ คัดลอกแล้ว!';
+                btnElement.style.backgroundColor = '#16a34a';
+                btnElement.style.color = '#ffffff';
+                btnElement.style.borderColor = '#16a34a';
+
+                setTimeout(() => {
+                    btnElement.innerHTML = origHtml;
+                    btnElement.style.backgroundColor = '';
+                    btnElement.style.color = '';
+                    btnElement.style.borderColor = '';
+                }, 2000);
             }
             showToast('✅ คัดลอกคำสั่งแล้ว! นำไปวางใน PowerShell หรือช่อง Run ได้ทันที');
         }
 
         let toastTimeout = null;
-        function showToast(msg) {
+        function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMsg');
             if (!toast || !toastMsg) return;
-            toastMsg.innerText = msg;
+
+            toastMsg.innerText = message;
             toast.classList.add('show');
+
             if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3200);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
         }
     </script>
 </body>
