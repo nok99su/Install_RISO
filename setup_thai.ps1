@@ -1,9 +1,9 @@
 # St. Mary School - Windows Thai Keyboard & Timezone Auto Setup
-# Run: irm http://172.16.0.3/printer/thai.ps1 | iex
+# Run: irm http://110.164.183.222/printer/thai.ps1 | iex
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[!] Elevating privileges to Administrator..." -ForegroundColor Yellow
-    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://172.16.0.3/printer/thai.ps1 | iex`""
+    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://110.164.183.222/printer/thai.ps1 | iex`""
     Exit
 }
 

@@ -5,8 +5,8 @@ param(
 # ==============================================================================
 # St. Mary School - Network Printers Auto Installer (Unified Hub)
 # Printers: RISO ORPHIS FW1230 (172.16.40.194) & Canon iR-ADV 4545i (172.16.40.195)
-# Server  : http://172.16.0.3/printer
-# Usage   : irm http://172.16.0.3/printer/setup.ps1 | iex
+# Server  : http://110.164.183.222/printer
+# Usage   : irm http://110.164.183.222/printer/setup.ps1 | iex
 # ==============================================================================
 
 # Enable TLS 1.2 and bypass ExecutionPolicy for current session
@@ -22,7 +22,7 @@ if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProces
     if (Test-Path $nativePs) {
         Write-Host "[*] Switching to 64-bit PowerShell..." -ForegroundColor Yellow
         $modeCmd = if ($env:INSTALL_MODE) { "`$env:INSTALL_MODE='$($env:INSTALL_MODE)'; " } else { "" }
-        & $nativePs -NoProfile -ExecutionPolicy Bypass -NoExit -Command "$modeCmd irm 'http://172.16.0.3/printer/setup.ps1' | iex"
+        & $nativePs -NoProfile -ExecutionPolicy Bypass -NoExit -Command "$modeCmd irm 'http://110.164.183.222/printer/setup.ps1' | iex"
         exit
     }
 }
@@ -33,7 +33,7 @@ if (-not $isAdmin) {
     Write-Host "`n[*] Requesting Administrator privileges (UAC)..." -ForegroundColor Yellow
     try {
         $modeCmd = if ($env:INSTALL_MODE) { "`$env:INSTALL_MODE='$($env:INSTALL_MODE)'; " } else { "" }
-        Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -NoExit -Command `"$modeCmd irm 'http://172.16.0.3/printer/setup.ps1' | iex`"" -Verb RunAs -ErrorAction Stop
+        Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -NoExit -Command `"$modeCmd irm 'http://110.164.183.222/printer/setup.ps1' | iex`"" -Verb RunAs -ErrorAction Stop
     } catch {
         Write-Host "`n[!] Failed to elevate: $_" -ForegroundColor Red
         Write-Host "Please right-click PowerShell and select 'Run as administrator', then re-run the command." -ForegroundColor Yellow
@@ -173,7 +173,7 @@ function Invoke-InstallRiso {
 
     $tempZip = Join-Path $env:TEMP "RISO_FW1230.zip"
     $tempDir = Join-Path $env:TEMP "RISO_Setup_Extracted"
-    $localUrl = "http://172.16.0.3/printer/RISO_FW1230.zip"
+    $localUrl = "http://110.164.183.222/printer/RISO_FW1230.zip"
     $cloudUrl = "https://github.com/nok99su/Install_RISO/releases/download/v1.0.0/RISO_ORPHIS_FW1230_AutoInstaller.zip"
 
     if (Test-Path $tempZip) { Remove-Item $tempZip -Force -ErrorAction SilentlyContinue }
@@ -183,7 +183,7 @@ function Invoke-InstallRiso {
     $downloadSuccess = $false
     try {
         Invoke-WebRequest -Uri $localUrl -OutFile $tempZip -UseBasicParsing -TimeoutSec 10
-        Write-Host "[+] Downloaded from Campus Server (172.16.0.3)" -ForegroundColor Green
+        Write-Host "[+] Downloaded from Campus Server (110.164.183.222)" -ForegroundColor Green
         $downloadSuccess = $true
     } catch {
         Write-Host "[-] Campus server download failed. Trying GitHub Cloud fallback..." -ForegroundColor Yellow
@@ -274,7 +274,7 @@ function Invoke-InstallCanon {
 
     $tempZip = Join-Path $env:TEMP "Canon_4545i.zip"
     $tempDir = Join-Path $env:TEMP "Canon_Setup_Extracted"
-    $localUrl = "http://172.16.0.3/printer/Canon_4545i.zip"
+    $localUrl = "http://110.164.183.222/printer/Canon_4545i.zip"
 
     if (Test-Path $tempZip) { Remove-Item $tempZip -Force -ErrorAction SilentlyContinue }
     if (Test-Path $tempDir) { Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue }
@@ -282,7 +282,7 @@ function Invoke-InstallCanon {
     Write-Host "[*] Downloading Canon 4545i package (41 MB)..." -ForegroundColor Cyan
     try {
         Invoke-WebRequest -Uri $localUrl -OutFile $tempZip -UseBasicParsing -TimeoutSec 30
-        Write-Host "[+] Downloaded from Campus Server (172.16.0.3)" -ForegroundColor Green
+        Write-Host "[+] Downloaded from Campus Server (110.164.183.222)" -ForegroundColor Green
     } catch {
         Write-Host "[!] Download failed: $_" -ForegroundColor Red
         return

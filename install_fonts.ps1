@@ -1,9 +1,9 @@
 # St. Mary School - Standard Thai Fonts Auto-Installer (Ultra-Fast Direct Export)
-# Run: irm http://172.16.0.3/printer/fonts.ps1 | iex
+# Run: irm http://110.164.183.222/printer/fonts.ps1 | iex
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[!] Elevating privileges to Administrator..." -ForegroundColor Yellow
-    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://172.16.0.3/printer/fonts.ps1 | iex`""
+    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://110.164.183.222/printer/fonts.ps1 | iex`""
     Exit
 }
 
@@ -14,13 +14,13 @@ Write-Host "============================================================" -Foreg
 Write-Host "  St. Mary School - Standard Thai Fonts Auto-Installer" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Green
 
-$fontsZipUrl = "http://172.16.0.3/printer/font.zip"
+$fontsZipUrl = "http://110.164.183.222/printer/font.zip"
 $tempZip = "$env:TEMP\font.zip"
 $fontsDir = "$env:SystemRoot\Fonts"
 
 if (Test-Path $tempZip) { Remove-Item $tempZip -Force -ErrorAction SilentlyContinue }
 
-Write-Host "[*] 1/3 Downloading font package from Server (172.16.0.3)..." -ForegroundColor Yellow
+Write-Host "[*] 1/3 Downloading font package from Server (110.164.183.222)..." -ForegroundColor Yellow
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 
 $wc = New-Object System.Net.WebClient

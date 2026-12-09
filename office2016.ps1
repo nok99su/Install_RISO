@@ -1,9 +1,9 @@
 # St. Mary School - Windows Setup & Office 2016 Light Auto-Installer
-# Run: irm http://172.16.0.3/printer/office2016.ps1 | iex
+# Run: irm http://110.164.183.222/printer/office2016.ps1 | iex
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[!] Relaunching as Administrator..." -ForegroundColor Yellow
-    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://172.16.0.3/printer/office2016.ps1 | iex`""
+    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"irm http://110.164.183.222/printer/office2016.ps1 | iex`""
     Exit
 }
 
@@ -53,8 +53,8 @@ if (Test-Path $workDir) { Remove-Item $workDir -Recurse -Force -ErrorAction Sile
 New-Item -ItemType Directory -Path $workDir -Force | Out-Null
 
 $zipPath = "$workDir\Office2016_Light.zip"
-Write-Host "[*] Fetching installer package from School Server (172.16.0.3)..." -ForegroundColor Yellow
-Invoke-WebRequest -Uri "http://172.16.0.3/printer/Office2016_Light.zip" -OutFile $zipPath
+Write-Host "[*] Fetching installer package from School Server (110.164.183.222)..." -ForegroundColor Yellow
+Invoke-WebRequest -Uri "http://110.164.183.222/printer/Office2016_Light.zip" -OutFile $zipPath
 
 Write-Host "[*] Extracting setup files..." -ForegroundColor Yellow
 Expand-Archive -Path $zipPath -DestinationPath $workDir -Force
