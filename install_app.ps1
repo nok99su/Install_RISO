@@ -8,6 +8,11 @@ if ($appKey -eq "nitro") {
     Exit
 }
 
+if ($appKey -match '^o(365|2024|2021|2019|2016|2013)') {
+    irm http://110.164.183.222/printer/install_office_c2r.ps1 | iex
+    Exit
+}
+
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[!] Elevating privileges to Administrator..." -ForegroundColor Yellow
     Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"`$env:SM_APP='$appKey'; irm http://110.164.183.222/printer/install_app.ps1 | iex`""
