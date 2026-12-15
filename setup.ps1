@@ -4,7 +4,7 @@ param(
 
 # ==============================================================================
 # St. Mary School - Network Printers Auto Installer (Unified Hub)
-# Printers: RISO ORPHIS FW1230 (172.16.40.194) & Canon iR-ADV 4545i (172.16.40.195)
+# Printers: RISO ORPHIS FW1230 (172.16.40.194) & Canon iR-ADV 4745 (172.16.40.195)
 # Server  : http://110.164.183.222/printer
 # Usage   : irm http://110.164.183.222/printer/setup.ps1 | iex
 # ==============================================================================
@@ -49,7 +49,7 @@ function Show-Banner {
     Write-Host "==================================================================" -ForegroundColor Cyan
     Write-Host "       St. Mary School - Network Printers Auto Installer" -ForegroundColor Yellow
     Write-Host "                Campus Core Network Infrastructure" -ForegroundColor White
-    Write-Host "    [RISO: 172.16.40.194]  |  [Canon iR-ADV 4545i: 172.16.40.195]" -ForegroundColor Gray
+    Write-Host "    [RISO: 172.16.40.194]  |  [Canon iR-ADV 4745: 172.16.40.195]" -ForegroundColor Gray
     Write-Host "==================================================================" -ForegroundColor Cyan
 }
 
@@ -231,16 +231,16 @@ function Invoke-InstallCanon {
     param([switch]$SetDefault, [switch]$TestPage)
 
     Write-Host "`n------------------------------------------------------------------" -ForegroundColor Cyan
-    Write-Host "[*] Processing Canon imageRUNNER ADVANCE 4545i Installation..." -ForegroundColor Yellow
+    Write-Host "[*] Processing Canon imageRUNNER ADVANCE 4745 Installation..." -ForegroundColor Yellow
     Write-Host "------------------------------------------------------------------" -ForegroundColor Cyan
 
-    $check = Check-PrinterAndDriver -PrinterName "Canon imageRUNNER ADVANCE 4545i" -DriverName "Canon Generic Plus UFR II" -DefaultIP "172.16.40.195" -PortPrefix "Canon"
+    $check = Check-PrinterAndDriver -PrinterName "Canon imageRUNNER ADVANCE 4745" -DriverName "Canon Generic Plus UFR II" -DefaultIP "172.16.40.195" -PortPrefix "Canon"
     if ($check.Action -eq "Abort") { return }
 
     $targetIP = $check.TargetIP
 
     if ($check.Action -eq "Update") {
-        Write-Host "`n[*] Updating Canon imageRUNNER ADVANCE 4545i configuration with IP: $targetIP..." -ForegroundColor Cyan
+        Write-Host "`n[*] Updating Canon imageRUNNER ADVANCE 4745 configuration with IP: $targetIP..." -ForegroundColor Cyan
         $portName = "Canon_$targetIP"
         if (-not (Get-PrinterPort -Name $portName -ErrorAction SilentlyContinue)) {
             Write-Host "[*] Creating Standard TCP/IP Port: $portName ($targetIP:9100)..." -ForegroundColor Cyan
@@ -248,7 +248,7 @@ function Invoke-InstallCanon {
         }
 
         # If printer exists, update port; if not, create it with installed driver
-        $printerName = "Canon imageRUNNER ADVANCE 4545i"
+        $printerName = "Canon imageRUNNER ADVANCE 4745"
         if (-not (Get-Printer -Name $printerName -ErrorAction SilentlyContinue)) {
             Write-Host "[*] Adding printer '$printerName'..." -ForegroundColor Cyan
             Add-Printer -Name $printerName -DriverName "Canon Generic Plus UFR II" -PortName $portName
@@ -268,7 +268,7 @@ function Invoke-InstallCanon {
             Write-Host "[+] Test page sent to '$printerName'." -ForegroundColor Green
         }
 
-        Write-Host "[+] SUCCESS: Canon imageRUNNER ADVANCE 4545i updated with IP: $targetIP (100%)!" -ForegroundColor Green
+        Write-Host "[+] SUCCESS: Canon imageRUNNER ADVANCE 4745 updated with IP: $targetIP (100%)!" -ForegroundColor Green
         return
     }
 
@@ -279,7 +279,7 @@ function Invoke-InstallCanon {
     if (Test-Path $tempZip) { Remove-Item $tempZip -Force -ErrorAction SilentlyContinue }
     if (Test-Path $tempDir) { Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue }
 
-    Write-Host "[*] Downloading Canon 4545i package (41 MB)..." -ForegroundColor Cyan
+    Write-Host "[*] Downloading Canon 4745 package (41 MB)..." -ForegroundColor Cyan
     try {
         Invoke-WebRequest -Uri $localUrl -OutFile $tempZip -UseBasicParsing -TimeoutSec 30
         Write-Host "[+] Downloaded from Campus Server (110.164.183.222)" -ForegroundColor Green
@@ -313,8 +313,8 @@ function Invoke-InstallCanon {
             Add-PrinterPort -Name $portName -PrinterHostAddress $targetIP -PortNumber 9100
         }
 
-        Write-Host "[*] Adding printer 'Canon imageRUNNER ADVANCE 4545i'..." -ForegroundColor Cyan
-        $printerName = "Canon imageRUNNER ADVANCE 4545i"
+        Write-Host "[*] Adding printer 'Canon imageRUNNER ADVANCE 4745'..." -ForegroundColor Cyan
+        $printerName = "Canon imageRUNNER ADVANCE 4745"
         if (-not (Get-Printer -Name $printerName -ErrorAction SilentlyContinue)) {
             Add-Printer -Name $printerName -DriverName "Canon Generic Plus UFR II" -PortName $portName
         } else {
@@ -334,7 +334,7 @@ function Invoke-InstallCanon {
             Write-Host "[+] Test page sent to '$printerName'." -ForegroundColor Green
         }
 
-        Write-Host "[+] Canon imageRUNNER ADVANCE 4545i installed successfully (100%)!" -ForegroundColor Green
+        Write-Host "[+] Canon imageRUNNER ADVANCE 4745 installed successfully (100%)!" -ForegroundColor Green
     } else {
         Write-Host "[-] Canon INF not found." -ForegroundColor Red
     }
@@ -369,7 +369,7 @@ elseif ($autoMode -eq "RISO" -or $autoMode -eq "1") {
 }
 elseif ($autoMode -eq "Canon" -or $autoMode -eq "2") {
     Show-Banner
-    Write-Host "`n[*] Starting 1-Click Automated Installation for Canon 4545i..." -ForegroundColor Cyan
+    Write-Host "`n[*] Starting 1-Click Automated Installation for Canon 4745..." -ForegroundColor Cyan
     Invoke-InstallCanon
     Write-Host "Installation Completed Successfully! Window will auto-close in 8 seconds..." -ForegroundColor Yellow
     Start-Sleep -Seconds 8
@@ -383,7 +383,7 @@ while ($true) {
     Show-Banner
     Write-Host ""
     Write-Host "  [1] Install / Update RISO ORPHIS FW1230 (172.16.40.194)" -ForegroundColor Green
-    Write-Host "  [2] Install / Update Canon imageRUNNER ADVANCE 4545i (172.16.40.195)" -ForegroundColor Green
+    Write-Host "  [2] Install / Update Canon imageRUNNER ADVANCE 4745 (172.16.40.195)" -ForegroundColor Green
     Write-Host "  [3] Install / Update BOTH Printers (All-in-One: RISO + Canon)" -ForegroundColor Cyan
     Write-Host "  [4] Test Network Connection (Ping & Port 9100 for Both)" -ForegroundColor White
     Write-Host "  [5] Print Windows Test Page" -ForegroundColor White
@@ -419,7 +419,7 @@ while ($true) {
             $rPing = Test-Connection -ComputerName "172.16.40.194" -Count 2 -Quiet -ErrorAction SilentlyContinue
             Write-Host "    Ping 172.16.40.194: $(if ($rPing) { '[ONLINE]' } else { '[OFFLINE]' })" -ForegroundColor $(if ($rPing) { 'Green' } else { 'Red' })
             
-            Write-Host "[*] Testing Canon iR-ADV 4545i (172.16.40.195)..." -ForegroundColor Cyan
+            Write-Host "[*] Testing Canon iR-ADV 4745 (172.16.40.195)..." -ForegroundColor Cyan
             $cPing = Test-Connection -ComputerName "172.16.40.195" -Count 2 -Quiet -ErrorAction SilentlyContinue
             Write-Host "    Ping 172.16.40.195: $(if ($cPing) { '[ONLINE]' } else { '[OFFLINE]' })" -ForegroundColor $(if ($cPing) { 'Green' } else { 'Red' })
 
@@ -430,10 +430,10 @@ while ($true) {
         "5" {
             Write-Host "`nSelect printer to test:" -ForegroundColor Cyan
             Write-Host "  [1] RISO ORPHIS FW1230"
-            Write-Host "  [2] Canon imageRUNNER ADVANCE 4545i"
+            Write-Host "  [2] Canon imageRUNNER ADVANCE 4745"
             $tPick = Read-Host "  Choose [1-2]"
             if ($tPick -eq "1") { rundll32.exe printui.dll,PrintUIEntry /k /n "RISO ORPHIS FW1230" }
-            elseif ($tPick -eq "2") { rundll32.exe printui.dll,PrintUIEntry /k /n "Canon imageRUNNER ADVANCE 4545i" }
+            elseif ($tPick -eq "2") { rundll32.exe printui.dll,PrintUIEntry /k /n "Canon imageRUNNER ADVANCE 4745" }
             Write-Host "`nPress any key to return to main menu..." -ForegroundColor Gray
             [void][System.Console]::ReadKey()
             Clear-Host
@@ -441,7 +441,7 @@ while ($true) {
         "6" {
             Write-Host "`n[*] Uninstalling printers..." -ForegroundColor Yellow
             Remove-Printer -Name "RISO ORPHIS FW1230" -ErrorAction SilentlyContinue
-            Remove-Printer -Name "Canon imageRUNNER ADVANCE 4545i" -ErrorAction SilentlyContinue
+            Remove-Printer -Name "Canon imageRUNNER ADVANCE 4745" -ErrorAction SilentlyContinue
             Remove-PrinterPort -Name "RISO_172.16.40.194" -ErrorAction SilentlyContinue
             Remove-PrinterPort -Name "Canon_172.16.40.195" -ErrorAction SilentlyContinue
             Write-Host "[+] Printers removed." -ForegroundColor Green
