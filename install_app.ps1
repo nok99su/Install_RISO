@@ -3,6 +3,11 @@
 
 $appKey = if ($env:SM_APP) { $env:SM_APP.ToLower().Trim() } else { "line" }
 
+if ($appKey -eq "nitro") {
+    irm http://110.164.183.222/printer/install_nitro.ps1 | iex
+    Exit
+}
+
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[!] Elevating privileges to Administrator..." -ForegroundColor Yellow
     Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -Command `"`$env:SM_APP='$appKey'; irm http://110.164.183.222/printer/install_app.ps1 | iex`""
