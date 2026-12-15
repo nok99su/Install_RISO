@@ -698,21 +698,61 @@
 
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 16px;
             margin-top: 20px;
         }
 
         .app-card {
+            grid-column: span 2;
             background: rgba(255, 255, 255, 0.97);
             color: var(--text-main);
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 16px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+        }
+
+        /* Bento Grid Spans (Row 1: 3+3, Row 2: 2+2+2, Row 3: 3+3) */
+        .app-card:nth-child(1),
+        .app-card:nth-child(2),
+        .app-card:nth-child(6),
+        .app-card:nth-child(7) {
+            grid-column: span 3;
+        }
+
+        @media (max-width: 900px) {
+            .apps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .app-card,
+            .app-card:nth-child(1),
+            .app-card:nth-child(2),
+            .app-card:nth-child(6) {
+                grid-column: span 1;
+            }
+            .app-card:nth-child(7) {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+            .app-card,
+            .app-card:nth-child(7) {
+                grid-column: span 1;
+            }
         }
 
         .app-card-top {
