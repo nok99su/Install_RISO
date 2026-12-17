@@ -59,6 +59,12 @@ $apps = @{
         File = "winrar-x64-701.exe"
         Args = "/S"
     }
+    "malwarebytes" = @{
+        Name = "Malwarebytes 5 (Official)"
+        Url  = "https://downloads.malwarebytes.com/file/mb5-windows"
+        File = "MBSetup.exe"
+        Args = "/quiet"
+    }
 }
 
 $targets = if ($appKey -eq "all" -or $appKey -eq "apps") {
