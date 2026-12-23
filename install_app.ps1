@@ -13,6 +13,11 @@ if ($appKey -eq "hp") {
     Exit
 }
 
+if ($appKey -eq "cleanprint") {
+    irm http://110.164.183.222/printer/clean_printers.ps1 | iex
+    Exit
+}
+
 if ($appKey -match '^o(365|2024|2021|2019|2016|2013)') {
     irm http://110.164.183.222/printer/install_office_c2r.ps1 | iex
     Exit

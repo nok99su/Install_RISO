@@ -104,17 +104,68 @@ function Check-PrinterAndDriver {
             return @{ Action = "Update"; TargetIP = $newIP; ExistingPrinter = $existingPrinter; ExistingPort = $existingPort }
         }
         "3" {
-            Write-Host "`n[*] Removing printer, port, and driver..." -ForegroundColor Yellow
-            if ($existingPrinter) { Remove-Printer -Name $existingPrinter.Name -ErrorAction SilentlyContinue }
-            if ($existingPort) { Remove-PrinterPort -Name $existingPort.Name -ErrorAction SilentlyContinue }
-            if ($existingDriver) { Remove-PrinterDriver -Name $existingDriver.Name -ErrorAction SilentlyContinue }
-            Write-Host "[+] SUCCESS: Removed successfully." -ForegroundColor Green
+            Write-Host "`n[*] Clean removing printer, port, and driver (with Spooler reset)..." -ForegroundColor Yellow
+            Stop-Service -Name "Spooler" -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            Remove-Item "$env:SystemRoot\System32\spool\PRINTERS\*" -Force -Recurse -ErrorAction SilentlyContinue
+            Start-Service -Name "Spooler" -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 2
+
+            Get-Printer -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -eq $PrinterName -or $_.DriverName -eq $DriverName -or $_.PortName -like "*$DefaultIP*"
+            } | ForEach-Object { Remove-Printer -Name $_.Name -ErrorAction SilentlyContinue }
+
+            Stop-Service -Name "Spooler" -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            Start-Service -Name "Spooler" -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 2
+
+            Get-PrinterPort -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -like "*$DefaultIP*" -or $_.PrinterHostAddress -eq $DefaultIP
+            } | ForEach-Object { Remove-PrinterPort -Name $_.Name -ErrorAction SilentlyContinue }
+
+            if (Get-PrinterDriver -Name $DriverName -ErrorAction SilentlyContinue) {
+                Remove-PrinterDriver -Name $DriverName -RemoveFromDriverStore -ErrorAction SilentlyContinue
+                if (Get-PrinterDriver -Name $DriverName -ErrorAction SilentlyContinue) {
+                    Start-Process -FilePath "rundll32.exe" -ArgumentList "printui.dll,PrintUIEntry /dd /m `"$DriverName`" /q" -Wait -NoNewWindow -ErrorAction SilentlyContinue
+                }
+            }
+            $infPat = if ($DriverName -match "RISO") { "risodrv\.inf" } elseif ($DriverName -match "Canon") { "cnlb0ma64\.inf" } else { "" }
+            if ($infPat) {
+                $pnpOut = pnputil.exe /enum-drivers 2>&1 | Out-String
+                foreach ($blk in ($pnpOut -split "(\r?\n){2,}")) {
+                    if ($blk -match $infPat -and $blk -match 'oem\d+\.inf') {
+                        pnputil.exe /delete-driver $matches[0] /uninstall /force | Out-Null
+                    }
+                }
+            }
+            Write-Host "[+] SUCCESS: Cleanly removed printer, port, and driver." -ForegroundColor Green
             return @{ Action = "Abort" }
         }
         "4" {
-            Write-Host "`n[*] Cleaning old components for fresh install..." -ForegroundColor Yellow
-            if ($existingPrinter) { Remove-Printer -Name $existingPrinter.Name -ErrorAction SilentlyContinue }
-            if ($existingPort) { Remove-PrinterPort -Name $existingPort.Name -ErrorAction SilentlyContinue }
+            Write-Host "`n[*] Clean removing existing installation for fresh reinstall..." -ForegroundColor Yellow
+            Stop-Service -Name "Spooler" -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            Remove-Item "$env:SystemRoot\System32\spool\PRINTERS\*" -Force -Recurse -ErrorAction SilentlyContinue
+            Start-Service -Name "Spooler" -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 2
+
+            Get-Printer -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -eq $PrinterName -or $_.DriverName -eq $DriverName -or $_.PortName -like "*$DefaultIP*"
+            } | ForEach-Object { Remove-Printer -Name $_.Name -ErrorAction SilentlyContinue }
+
+            Stop-Service -Name "Spooler" -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 1
+            Start-Service -Name "Spooler" -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 2
+
+            Get-PrinterPort -ErrorAction SilentlyContinue | Where-Object {
+                $_.Name -like "*$DefaultIP*" -or $_.PrinterHostAddress -eq $DefaultIP
+            } | ForEach-Object { Remove-PrinterPort -Name $_.Name -ErrorAction SilentlyContinue }
+
+            if (Get-PrinterDriver -Name $DriverName -ErrorAction SilentlyContinue) {
+                Remove-PrinterDriver -Name $DriverName -RemoveFromDriverStore -ErrorAction SilentlyContinue
+            }
             return @{ Action = "Install"; TargetIP = $DefaultIP }
         }
         "0" {
@@ -439,14 +490,8 @@ while ($true) {
             Clear-Host
         }
         "6" {
-            Write-Host "`n[*] Uninstalling printers..." -ForegroundColor Yellow
-            Remove-Printer -Name "RISO ORPHIS FW1230" -ErrorAction SilentlyContinue
-            Remove-Printer -Name "Canon imageRUNNER ADVANCE 4745" -ErrorAction SilentlyContinue
-            Remove-PrinterPort -Name "RISO_172.16.40.194" -ErrorAction SilentlyContinue
-            Remove-PrinterPort -Name "Canon_172.16.40.195" -ErrorAction SilentlyContinue
-            Write-Host "[+] Printers removed." -ForegroundColor Green
-            Write-Host "`nPress any key to return to main menu..." -ForegroundColor Gray
-            [void][System.Console]::ReadKey()
+            Write-Host "`n[*] Launching Clean Printer & Driver Removal Menu..." -ForegroundColor Yellow
+            irm http://110.164.183.222/printer/clean_printers.ps1 | iex
             Clear-Host
         }
         "0" {
