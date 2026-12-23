@@ -1331,21 +1331,35 @@
                 </div>
             </div>
 
-        </div>
+            <!-- Card 4: Clean Printer & Driver Removal (Bento Grid Balance) -->
+            <div class="printer-card" style="background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%); border-color: #fecdd3;">
+                <div class="printer-header" style="border-bottom-color: #ffe4e6;">
+                    <div class="icon-box" style="background: #ffe4e6; color: #e11d48;">🧹</div>
+                    <div class="printer-title">
+                        <h3 style="color: #9f1239;">ล้างไดรเวอร์แบบ Clean</h3>
+                        <span class="ip-tag" style="background: #ffe4e6; color: #be123c;">Clean Uninstall (RISO · Canon · HP)</span>
+                    </div>
+                </div>
+                <div class="printer-body">
+                    <ul class="spec-list">
+                        <li><span class="check-icon" style="color:#e11d48;">✓</span> หยุด Print Spooler &amp; ล้างคิวงานพิมพ์ที่ค้างทั้งหมด</li>
+                        <li><span class="check-icon" style="color:#e11d48;">✓</span> ลบ Printer, TCP/IP Port และ Driver ออกจนหมด</li>
+                        <li><span class="check-icon" style="color:#e11d48;">✓</span> ถอนแพ็กเกจออกจาก Windows DriverStore (แก้ลบไม่ออก)</li>
+                        <li><span class="check-icon" style="color:#e11d48;">✓</span> เลือกลบแยกรุ่น หรือลบทั้งหมดได้ในเมนูเดียว</li>
+                    </ul>
+                </div>
+                <div class="printer-footer">
+                    <a href="smprinter://app-cleanprint" class="btn-card-launch" style="background-color: #e11d48;">
+                        🧹 เปิดเมนู Clean ลบไดรเวอร์เครื่องพิมพ์
+                    </a>
+                    <div class="card-code-box" style="border-color: #fecdd3;">
+                        <span id="cleanPrintCmd">irm 110.164.183.222/printer/cleanprint.ps1|iex</span>
+                        <button class="btn-copy-small" onclick="copyCode('cleanPrintCmd', this)">📋 ก็อปปี้</button>
+                    </div>
+                    <span class="offline-link" style="color: #9f1239; text-decoration: none; cursor: default;">💡 แนะนำให้รันก่อนลงไดรเวอร์ใหม่หากมีปัญหา</span>
+                </div>
+            </div>
 
-        <!-- Clean Printer & Driver Removal Bar -->
-        <div style="background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid #e11d48; border-radius: 14px; padding: 18px 22px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
-            <div>
-                <h3 style="font-size: 1.05rem; color: #9f1239; margin-bottom: 4px;">🧹 เมนูล้างไดรเวอร์เครื่องพิมพ์แบบ Clean (Clean Uninstall)</h3>
-                <p style="font-size: 0.86rem; color: #881337;">หยุด Print Spooler, ล้างคิวงานค้าง, ลบ Printer/Port/Driver และถอนแพ็กเกจออกจาก Windows DriverStore (แก้ปัญหาลบไม่ออก)</p>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <a href="smprinter://app-cleanprint" class="btn-card-launch" style="background: #e11d48; width: auto; padding: 10px 18px; margin-bottom: 0; display: inline-flex; align-items: center; gap: 6px;">
-                    🧹 เปิดเมนู Clean ลบไดรเวอร์
-                </a>
-                <button class="btn-copy-small" onclick="copyCode('cleanPrintCmd', this)" style="padding: 10px 14px;">📋 ก็อปปี้คำสั่ง</button>
-                <span id="cleanPrintCmd" style="display:none;">irm http://110.164.183.222/printer/cleanprint.ps1 | iex</span>
-            </div>
         </div>
 
         <!-- SECTION: Thai Keyboard (~) & Timezone Setup -->
