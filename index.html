@@ -1138,7 +1138,7 @@
                 <nav class="sidebar-nav" id="sidebarNav">
                     <a href="#sec-printers" class="sidebar-link active">
                         <span>🖨️ เครื่องพิมพ์โรงเรียน</span>
-                        <span class="sidebar-count">2</span>
+                        <span class="sidebar-count">3</span>
                     </a>
                     <a href="#sec-thai" class="sidebar-link">
                         <span>🇹🇭 เวลาไทย &amp; ปุ่ม ~</span>
@@ -1175,6 +1175,10 @@
                 <div class="sidebar-footer-row">
                     <span>🟢 Canon 4745</span>
                     <span>.40.195</span>
+                </div>
+                <div class="sidebar-footer-row">
+                    <span>🟢 HP M428fdw</span>
+                    <span>.40.254</span>
                 </div>
                 <div class="sidebar-footer-row">
                     <span>🌐 Web Portal</span>
@@ -1295,6 +1299,35 @@
                         <button class="btn-copy-small" onclick="copyCode('canonCmd', this)">📋 ก็อปปี้</button>
                     </div>
                     <a href="Canon_4545i.zip" class="offline-link">📦 ดาวน์โหลดตัวเต็ม Zip สำหรับออฟไลน์ (41.3 MB)</a>
+                </div>
+            </div>
+
+            <!-- Card 3: HP LaserJet Pro MFP M428fdw -->
+            <div class="printer-card">
+                <div class="printer-header">
+                    <div class="icon-box" style="background: #e0f2fe; color: #0369a1;">🖨️</div>
+                    <div class="printer-title">
+                        <h3>HP LaserJet Pro M428fdw</h3>
+                        <span class="ip-tag">IP: 172.16.40.254 (ธุรการ / VLAN 40)</span>
+                    </div>
+                </div>
+                <div class="printer-body">
+                    <ul class="spec-list">
+                        <li><span class="check-icon">✓</span> เครื่องพิมพ์เลเซอร์ขาว-ดำมัลติฟังก์ชัน (HPF2216B)</li>
+                        <li><span class="check-icon">✓</span> ตั้งค่าพิมพ์ 2 หน้าอัตโนมัติ (Duplex) + กระดาษ A4</li>
+                        <li><span class="check-icon">✓</span> เชื่อมต่อผ่าน Port 9100 (RAW) ความเร็วสูง</li>
+                        <li><span class="check-icon">✓</span> ไดรเวอร์แท้ HP Universal Printing PCL 6 (64-bit)</li>
+                    </ul>
+                </div>
+                <div class="printer-footer">
+                    <a href="smprinter://app-hp" class="btn-card-launch" style="background-color: #0284c7;">
+                        ⚡ คลิกเปิด PowerShell ติดตั้งเฉพาะ HP M428fdw
+                    </a>
+                    <div class="card-code-box">
+                        <span id="hpCmd">powershell irm 110.164.183.222/printer/hp.ps1|iex</span>
+                        <button class="btn-copy-small" onclick="copyCode('hpCmd', this)">📋 ก็อปปี้</button>
+                    </div>
+                    <a href="HP_M428fdw.zip" class="offline-link">📦 ดาวน์โหลดตัวเต็ม Zip สำหรับออฟไลน์ (18.0 MB)</a>
                 </div>
             </div>
 
